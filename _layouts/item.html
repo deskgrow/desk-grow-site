@@ -1,0 +1,116 @@
+---
+layout: base
+---
+{%- assign others = site.pages | where: "layout", "item" | sort: "order" -%}
+<div class="page-wrap item-page">
+<nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span aria-hidden="true">/</span><a href="/#items-title">取り扱いアイテム</a><span aria-hidden="true">/</span><span>{{ page.short }}</span></nav>
+
+<section class="item-hero">
+<div class="item-hero__text">
+<p class="en item-eyebrow">{{ page.eyebrow }}</p>
+<h1>{{ page.h1 }}</h1>
+<p class="item-lead">{{ page.lead }}</p>
+<ul class="item-badges">{% for b in page.badges %}<li>{{ b }}</li>{% endfor %}</ul>
+<div class="item-cta-row">
+<a class="btn-pill" href="/#contact">無料で相談する</a>
+<a class="item-link" href="#item-price">料金を見る</a>
+</div>
+</div>
+<figure class="item-hero__img">
+<img src="{{ page.hero_image }}" alt="{{ page.hero_alt }}" width="800" height="533" fetchpriority="high">
+<figcaption>※写真はイメージです</figcaption>
+</figure>
+</section>
+
+<div class="item-layout">
+<article class="post-body item-body">
+{{ content }}
+
+<h2 id="item-price">料金の目安</h2>
+<div class="item-plans">
+{%- for pl in page.plans %}
+<div class="item-plan{% if pl.recommend %} is-recommend{% endif %}">
+<p class="item-plan__for">{{ pl.for }}</p>
+<p class="item-plan__name">{{ pl.name }}</p>
+<p class="item-plan__price"><span class="en">{{ pl.price }}</span>円〜</p>
+<p class="item-plan__note">{{ pl.note }}</p>
+</div>
+{%- endfor %}
+</div>
+<p class="item-small">※形状・サイズ・個数により、事前にお見積りします。送料込み（沖縄・離島を除く）。法人のお客様はインボイス（適格請求書）の発行に対応しています。料金の詳細は<a href="/#price">料金表</a>をご覧ください。</p>
+
+<h2>よくあるご質問</h2>
+<div class="item-faq">
+{%- for f in page.faq %}
+<details>
+<summary>{{ f.q }}</summary>
+<p>{{ f.a }}</p>
+</details>
+{%- endfor %}
+</div>
+
+<div class="item-contact">
+<p class="en item-eyebrow" style="color: #A9D3E3">CONTACT</p>
+<p class="item-contact__title">{{ page.cta_title | default: "写真1枚から、お気軽にご相談ください。" }}</p>
+<p class="item-contact__text">作れるかどうか・お見積り・納期を、メールでご連絡します。相談は無料です。</p>
+<a href="/#contact" class="item-contact__btn">無料で相談する</a>
+</div>
+</article>
+
+<aside class="item-side">
+<div class="side-box">
+<p style="margin: 0 0 8px; font-weight: 900">ほかのアイテム</p>
+<ul class="item-side__list">
+{%- for o in others %}{% unless o.url == page.url %}
+<li><a href="{{ o.url }}">{{ o.short }}</a></li>
+{%- endunless %}{% endfor %}
+<li><a href="/#scene">そのほかの作れるもの</a></li>
+</ul>
+</div>
+{%- if page.related_posts %}
+<div class="side-box">
+<p style="margin: 0 0 8px; font-weight: 900">関連する記事</p>
+<ul class="item-side__list">
+{%- for rp in page.related_posts %}{% assign p = site.posts | where: "url", rp | first %}{% if p %}
+<li><a href="{{ p.url }}">{{ p.title }}</a></li>
+{%- endif %}{% endfor %}
+</ul>
+</div>
+{%- endif %}
+</aside>
+</div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": {{ page.h1 | jsonify }},
+      "serviceType": {{ page.short | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "image": {{ page.hero_image | absolute_url | jsonify }},
+      "areaServed": "JP",
+      "provider": {"@type": "Organization", "name": "DeskGROW 3Dプリント工房", "url": {{ site.url | jsonify }}},
+      "offers": {"@type": "Offer", "priceCurrency": "JPY", "price": {{ page.price_from | jsonify }}, "url": {{ page.url | absolute_url | jsonify }}}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "トップ", "item": {{ "/" | absolute_url | jsonify }}},
+        {"@type": "ListItem", "position": 2, "name": {{ page.short | jsonify }}, "item": {{ page.url | absolute_url | jsonify }}}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for f in page.faq %}
+        {"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
