@@ -18,6 +18,7 @@ home: true
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#contact" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #1F5B4B; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">写真を送って相談する（無料）
 <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
+<a class="line-btn-sm" href="{{ site.line_url }}" target="_blank" rel="noopener" data-line-cta="hero"><img src="/assets/img/line/line-icon.png" alt="LINE" width="30" height="30">LINEで気軽に相談</a>
 <a href="#price" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #1D2B27; color: #1D2B27; text-decoration: none; font-weight: 700; font-size: 16px">料金を見る</a>
 </div>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; font-weight: 700">
@@ -572,6 +573,9 @@ home: true
 </div>
 </div>
 </section>
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 0">
+{% include line-banner.html place="after-price" %}
+</div>
 
 <!-- ========== SPEC ========== -->
 <section style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 96px; display: flex; flex-wrap: wrap; gap: 32px">
@@ -678,6 +682,9 @@ home: true
 <!-- ========== CONTACT ========== -->
 <section id="contact" style="background: #1F5B4B; padding: 104px 0 112px; position: relative; overflow: hidden">
 <div aria-hidden="true" style="position: absolute; left: -60px; bottom: -60px; width: 300px; height: 300px; border-radius: 40px; transform: rotate(18deg); background: repeating-linear-gradient(180deg, rgba(169,211,227,.18) 0 4px, transparent 4px 10px)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto 56px; padding: 0 24px">
+{% include line-banner.html place="contact" %}
+</div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 360px; min-width: 0; color: #FAFAF7; display: flex; flex-direction: column; gap: 18px">
 <p class="en" style="margin: 0; font-size: 13px; font-weight: 700; color: #A9D3E3">CONTACT</p>

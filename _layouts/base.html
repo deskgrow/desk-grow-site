@@ -42,5 +42,9 @@
 <!-- ========== FOOTER ========== -->
 {% include footer.html %}
 </div>
+{%- if site.line_url and page.url != "/thanks/" %}
+<a class="line-float" href="{{ site.line_url }}" target="_blank" rel="noopener" data-line-cta="float"><img src="/assets/img/line/line-icon.png" alt="LINE" width="30" height="30">LINEで相談</a>
+{%- endif %}
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-line-cta]');if(a&&window.gtag){gtag('event','line_click',{cta_place:a.getAttribute('data-line-cta'),transport_type:'beacon'});}});</script>
 </body>
 </html>

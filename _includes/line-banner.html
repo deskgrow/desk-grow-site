@@ -1,0 +1,29 @@
+<aside class="line-banner{% if include.compact %} line-banner--compact{% endif %}" aria-labelledby="line-banner-title-{{ include.place }}">
+<div class="line-banner__body">
+<p class="line-banner__logo"><img src="/assets/img/line/oa-logo-white.svg" alt="LINE公式アカウント" width="211" height="27"></p>
+<p class="line-banner__title" id="line-banner-title-{{ include.place }}"><span>写真を送るだけで、</span><span>かんたん相談。</span></p>
+<ul class="line-banner__points">
+<li>フォームの入力なし</li>
+<li>写真1枚・ひとことでOK</li>
+<li>作れるかどうか・お見積りをLINEでお返事</li>
+</ul>
+<a class="line-banner__btn" href="{{ site.line_url }}" target="_blank" rel="noopener" data-line-cta="{{ include.place }}"><img src="/assets/img/line/line-icon.png" alt="" width="30" height="30">友だち追加して相談する</a>
+<p class="line-banner__note">友だち追加のあと、トーク画面から写真やメッセージを送ってください。相談は無料です。</p>
+</div>
+<div class="line-banner__visual" aria-hidden="true">
+<div class="line-phone">
+<div class="line-phone__bar">DeskGROW 3Dプリント工房</div>
+<div class="line-phone__talk">
+<div class="line-bubble line-bubble--me line-bubble--photo"><img src="/assets/img/jig.webp" alt="" width="160" height="107" loading="lazy" decoding="async"></div>
+<div class="line-bubble line-bubble--me">これと同じ形、作れますか？</div>
+<div class="line-bubble line-bubble--shop">作れます！サイズを教えていただければ、お見積りをお送りしますね。</div>
+</div>
+</div>
+</div>
+{%- if site.line_qr %}
+<div class="line-banner__qr">
+<img src="{{ site.line_qr }}" alt="LINE友だち追加用のQRコード" width="132" height="132" loading="lazy" decoding="async">
+<p>パソコンの方は<br>スマホで読み取り</p>
+</div>
+{%- endif %}
+</aside>

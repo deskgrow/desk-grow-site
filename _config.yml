@@ -3,6 +3,8 @@ description: 3Dプリンターの依頼・3Dプリントサービス。写真や
 url: https://desk-grow.jp
 lang: ja
 timezone: Asia/Tokyo
+line_url: https://line.me/R/ti/p/@592eczcj
+line_qr: /assets/img/line-qr.png
 permalink: /blog/:year:month:day-:title/
 markdown: kramdown
 kramdown:
